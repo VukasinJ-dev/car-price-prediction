@@ -7,6 +7,7 @@ FEATURES_PATH = PROJECT_ROOT / "data" / "processed" / "cars_features.csv"
 # Reproducibility and split
 RANDOM_STATE = 42
 TEST_SIZE = 0.2
+CV_FOLDS = 5
 
 # Columns
 TARGET = "log_price"
