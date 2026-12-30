@@ -1,33 +1,19 @@
 import pandas as pd
 from sklearn.dummy import DummyRegressor
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
 from sklearn.linear_model import LinearRegression, Ridge
-from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from sklearn.model_selection import KFold, cross_val_predict, train_test_split
+from sklearn.model_selection import KFold, cross_val_predict
 from sklearn.pipeline import Pipeline
 
-from src.config import (
-    CATEGORICAL_FEATURES,
-    CV_FOLDS,
-    FEATURES_PATH,
-    NUMERIC_FEATURES,
-    RANDOM_STATE,
-    TARGET,
-    TEST_SIZE,
-)
+from src.config import CV_FOLDS, RANDOM_STATE
+from src.data import load_train_test
 from src.evaluate import compute_metrics
 from src.pipeline import build_preprocessor
 
 
 def main() -> None:
     """Compare models with cross-validation on the training set."""
-    df = pd.read_csv(FEATURES_PATH)
-    X = df[CATEGORICAL_FEATURES + NUMERIC_FEATURES]
-    y = df[TARGET]
-
-    # The test set stays untouched until the final evaluation
-    X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=TEST_SIZE, random_state=RANDOM_STATE
-    )
+    X_train, _, y_train, _ = load_train_test()
 
     models = {
         "Dummy (median)": DummyRegressor(strategy="median"),
