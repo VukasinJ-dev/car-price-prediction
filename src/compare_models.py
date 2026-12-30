@@ -1,6 +1,7 @@
 import pandas as pd
 from sklearn.dummy import DummyRegressor
 from sklearn.linear_model import LinearRegression, Ridge
+from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import KFold, cross_val_predict, train_test_split
 from sklearn.pipeline import Pipeline
 
@@ -37,6 +38,14 @@ def main() -> None:
         "Ridge": Pipeline(steps=[
             ("preprocessor", build_preprocessor()),
             ("model", Ridge(alpha=1.0)),
+        ]),
+        "Random Forest": Pipeline(steps=[
+            ("preprocessor", build_preprocessor()),
+            ("model", RandomForestRegressor(
+                n_estimators=100,
+                random_state=RANDOM_STATE,
+                n_jobs=-1,
+            )),
         ]),
     }
 
