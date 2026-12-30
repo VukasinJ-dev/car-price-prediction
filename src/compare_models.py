@@ -1,6 +1,6 @@
 import pandas as pd
 from sklearn.dummy import DummyRegressor
-from sklearn.linear_model import LinearRegression
+from sklearn.linear_model import LinearRegression, Ridge
 from sklearn.model_selection import KFold, cross_val_predict, train_test_split
 from sklearn.pipeline import Pipeline
 
@@ -33,6 +33,10 @@ def main() -> None:
         "Linear Regression": Pipeline(steps=[
             ("preprocessor", build_preprocessor()),
             ("model", LinearRegression()),
+        ]),
+        "Ridge": Pipeline(steps=[
+            ("preprocessor", build_preprocessor()),
+            ("model", Ridge(alpha=1.0)),
         ]),
     }
 
