@@ -1,7 +1,7 @@
 import pandas as pd
 from sklearn.dummy import DummyRegressor
 from sklearn.linear_model import LinearRegression, Ridge
-from sklearn.ensemble import RandomForestRegressor
+from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
 from sklearn.model_selection import KFold, cross_val_predict, train_test_split
 from sklearn.pipeline import Pipeline
 
@@ -45,6 +45,15 @@ def main() -> None:
                 n_estimators=100,
                 random_state=RANDOM_STATE,
                 n_jobs=-1,
+            )),
+        ]),
+        "Gradient Boosting": Pipeline(steps=[
+            ("preprocessor", build_preprocessor()),
+            ("model", GradientBoostingRegressor(
+                n_estimators=200,
+                learning_rate=0.1,
+                max_depth=3,
+                random_state=RANDOM_STATE,
             )),
         ]),
     }
